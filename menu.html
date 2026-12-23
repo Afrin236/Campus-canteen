@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu & Cart - Campus Canteen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>Campus <span>Canteen</span></h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu & Cart</a>
+        <a href="about.html">About Us</a>
+    </nav>
+</header>
+
+<main>
+
+<div class="intro">
+    <p class="tag">MADE FRESH FOR YOU</p>
+    <h1>Our Food Menu</h1>
+    <p>Choose your favourite food and add it to your cart.</p>
+    <input type="search" id="foodSearch" placeholder="Search food..." oninput="searchFood()">
+</div>
+
+<p id="menuMessage" class="message"></p>
+
+<!-- BEVERAGES -->
+<section class="menu-section" id="beverages">
+<h2>Beverages</h2>
+<div class="food-grid">
+
+<div class="food-card" data-name="Cold Coffee">
+<img src="https://www.yummytummyaarthi.com/wp-content/uploads/2015/03/IMG_4329.jpg">
+<h3>Cold Coffee</h3><p>₹60</p>
+<button onclick="addToCart('Cold Coffee',60)">Add to Cart</button>
+</div>
+
+<div class="food-card" data-name="Lemon Juice">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnXSSNFYa6eRQRvwbdqIy8kbFHq5MBieeIKd6jjFEFrA&s=10">
+<h3>Lemon Juice</h3><p>₹35</p>
+<button onclick="addToCart('Lemon Juice',35)">Add to Cart</button>
+</div>
+
+<div class="food-card" data-name="Mango Milkshake">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-Kni6n-TYMfj6Bgg3-vGyJU953z9Av_nXJqwpT_8G0w&s=10">
+<h3>Mango Milkshake</h3><p>₹70</p>
+<button onclick="addToCart('Mango Milkshake',70)">Add to Cart</button>
+</div>
+
+<div class="food-card" data-name="Orange Juice">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRA2ZeYK0ZStOOwBHtHMF5guanzj6CoFufzEAcfksp2kw&s=10">
+<h3>Orange Juice</h3><p>₹50</p>
+<button onclick="addToCart('Orange Juice',50)">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<!-- PIZZA -->
+<section class="menu-section" id="pizza">
+<h2>Pizza</h2>
+<div class="food-grid">
+
+<div class="food-card" data-name="Margherita Pizza">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkdusT3WVCbEfNfBkhek2vbLLZL-2_SE4nuF2ib4ksBA&s=10">
+<h3>Margherita Pizza</h3><p>₹120</p>
+<button onclick="addToCart('Margherita Pizza',120)">Add to Cart</button>
+</div>
+
+<div class="food-card" data-name="Farmhouse Pizza">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-Q7a9w-sEbEkDriXGMGPsa_fq_0U6sBbkR96L8GpMPA&s=10">
+<h3>Farmhouse Pizza</h3><p>₹160</p>
+<button onclick="addToCart('Farmhouse Pizza',160)">Add to Cart</button>
+</div>
+
+<div class="food-card" data-name="Corn Pizza">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIShg7cvgcuDDSN3oonWM7eUiQki-YUfMmT72iN7D0Iw&s=10" alt="Corn pizza">
+<h3>Corn Pizza</h3><p>₹140</p>
+<button onclick="addToCart('Corn Pizza',140)">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<!-- ICE CREAMS -->
+<section class="menu-section" id="icecreams">
+<h2>Ice creams</h2>
+<div class="food-grid">
+
+<div class="food-card" data-name="Vanilla Ice Cream">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQahQVp1Ees5fvHN_VXHSMX7f_t5UxA4XNY1eaoppPBiw&s=10" alt="Vanilla ice cream">
+<h3>Vanilla Ice Cream</h3><p>₹40</p>
+<button onclick="addToCart('Vanilla Ice Cream',40)">Add to Cart</button>
+</div>
+
+<div class="food-card" data-name="Chocolate Ice Cream">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_GA_DKfYVB5e05xkQKmrxV1VBLUGVihN232IhR5gRPg&s=10" alt="Chocolate ice cream">
+<h3>Chocolate Ice Cream</h3><p>₹50</p>
+<button onclick="addToCart('Chocolate Ice Cream',50)">Add to Cart</button>
+</div>
+
+<div class="food-card" data-name="Strawberry Ice Cream">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVBkuWvBdUmgA09_trwQoEp-yaEcXkm20z1Cv4emKH_A&s=10" alt="Strawberry ice cream">
+<h3>Strawberry Ice Cream</h3><p>₹５０</p>
+<button onclick="addToCart('Strawberry Ice Cream',50)">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<!-- BIRYANIS -->
+<section class="menu-section" id="biryanis">
+<h2>Biryanis</h2>
+<div class="food-grid">
+
+<div class="food-card" data-name="Veg Biryani">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFvprRyVtYVGcO8yQYKGa94a2KhFiyKMfZXTQ4_xmR5w&s=10" alt="Veg biryani">
+<h3>Veg Biryani</h3><p>₹100</p>
+<button onclick="addToCart('Veg Biryani',100)">Add to Cart</button>
+</div>
+
+<div class="food-card" data-name="Paneer Biryani">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrf5t4rIwNbSvR7adukBjkxX7IGJZEhERTlsF0XkNsLg&s=10" alt="Paneer biryani">
+<h3>Paneer Biryani</h3><p>₹130</p>
+<button onclick="addToCart('Paneer Biryani',130)">Add to Cart</button>
+</div>
+
+<div class="food-card" data-name="Chicken Biryani">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDN8DTFLV-c2lKlRjqEq_ja9S0OAg36vCAk7r80C5G6g&s=10" alt="Chicken biryani">
+<h3>Chicken Biryani</h3><p>₹150</p>
+<button onclick="addToCart('Chicken Biryani',150)">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<!-- SNACKS -->
+<section class="menu-section" id="snacks">
+<h2>Snacks</h2>
+<div class="food-grid">
+
+<div class="food-card" data-name="Veg Burger">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnj05A6hiAZgSQUoM0lYFrEJinASFH6jB73dD0L_ix6Q&s=10" alt="Burger">
+<h3>Veg Burger</h3><p>₹80</p>
+<button onclick="addToCart('Veg Burger',80)">Add to Cart</button>
+</div>
+
+<div class="food-card" data-name="French Fries">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwn16qcQVv_D668Gzq1YGyWJQUfDeXGIxj0keiKgiSww&s=10" alt="French fries">
+<h3>French Fries</h3><p>₹50</p>
+<button onclick="addToCart('French Fries',50)">Add to Cart</button>
+</div>
+
+<div class="food-card" data-name="Veg Sandwich">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcd5SXVvZUvP1Jj-LPX2SNvO79W-wudwLuGkGhNt2pWw&s=10" alt="Sandwich">
+<h3>Veg Sandwich</h3><p>₹60</p>
+<button onclick="addToCart('Veg Sandwich',60)">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<!-- CART -->
+<section class="cart-box">
+<h2>Your Cart</h2>
+<div id="cartItems"><p>Your cart is empty.</p></div>
+
+<p>Subtotal: ₹<span id="subtotal">0.00</span></p>
+<p>GST (5%): ₹<span id="gst">0.00</span></p>
+<p>Discount: ₹<span id="discount">0.00</span></p>
+
+<h2>Total: ₹<span id="total">0.00</span></h2>
+
+<button onclick="placeOrder()">Place Order</button>
+<button class="secondary" onclick="clearCart()">Clear Cart</button>
+</section>
+
+</main>
+
+<footer>© 2026 Campus Canteen Ordering System</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
