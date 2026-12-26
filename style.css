@@ -101,38 +101,53 @@ button:hover, .btn:hover {
 
 .heading {
     text-align: center;
-    margin: 45px 0 20px;
+    margin: 45px 0 8px;
     color: #244c37;
 }
 
-.categories {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-}
-
-.categories a {
-    position: relative;
-    height: 180px;
-    border-radius: 12px;
-    overflow: hidden;
-    color: white;
+.center, .intro {
     text-align: center;
 }
 
-.categories img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.concept-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 24px;
 }
 
-.categories h3 {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 25px 5px 10px;
-    background: linear-gradient(transparent, #000b);
+.concept-card, .cart-box, .contact,
+.about-cards article {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0001;
+}
+
+.concept-card h3 {
+    color: #285b3d;
+    margin-bottom: 8px;
+}
+
+.concept-card p {
+    margin: 8px 0;
+}
+
+pre {
+    white-space: pre-wrap;
+    overflow-x: auto;
+    background: #f1f4ef;
+    color: #243b2d;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+.demo-output, .message {
+    color: #285b3d;
+    margin-top: 10px;
+    min-height: 24px;
 }
 
 .banner {
@@ -151,13 +166,13 @@ button:hover, .btn:hover {
     color: white;
 }
 
-.intro {
-    text-align: center;
-    padding: 15px 0 25px;
+.light-btn {
+    background: white;
+    color: #285b3d;
 }
 
-.intro p {
-    margin: 5px;
+.intro {
+    padding: 15px 0 25px;
 }
 
 #foodSearch {
@@ -220,11 +235,9 @@ button:hover, .btn:hover {
     margin-top: 0;
 }
 
-.cart-box, .contact, .about-cards > div {
-    background: #eaf0e8;
-    padding: 22px;
-    border-radius: 12px;
+.cart-box {
     margin-top: 35px;
+    background: #eaf0e8;
 }
 
 .cart-box h2 {
@@ -254,13 +267,12 @@ button:hover, .btn:hover {
     margin: 7px 0;
 }
 
-.secondary {
-    background: #777;
+.bill {
+    margin-top: 15px;
 }
 
-.message {
-    color: #285b3d;
-    margin: 8px 0;
+.secondary {
+    background: #777;
 }
 
 .about-cards {
@@ -273,7 +285,6 @@ button:hover, .btn:hover {
 .contact {
     max-width: 650px;
     margin: 35px auto;
-    background: white;
 }
 
 .contact form {
@@ -289,6 +300,10 @@ button:hover, .btn:hover {
     font: inherit;
 }
 
+.contact textarea {
+    min-height: 110px;
+}
+
 footer {
     text-align: center;
     background: #203e2d;
@@ -297,13 +312,9 @@ footer {
     margin-top: 40px;
 }
 
-@media(max-width:800px) {
+@media(max-width: 800px) {
     .hero, .about-hero {
         grid-template-columns: 1fr;
-    }
-
-    .categories {
-        grid-template-columns: repeat(2, 1fr);
     }
 
     .food-grid {
@@ -311,7 +322,7 @@ footer {
     }
 }
 
-@media(max-width:540px) {
+@media(max-width: 540px) {
     header {
         flex-direction: column;
     }
@@ -325,7 +336,7 @@ footer {
         width: 92%;
     }
 
-    .categories, .food-grid, .about-cards {
+    .concept-grid, .food-grid, .about-cards {
         grid-template-columns: 1fr;
     }
 
@@ -336,5 +347,10 @@ footer {
     .banner {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .cart-row {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
