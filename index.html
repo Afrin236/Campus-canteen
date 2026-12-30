@@ -1,130 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campus Canteen - Home</title>
+    <title>Campus Canteen</title>
     <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript Libraries -->
+     
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
 </head>
 <body>
+    
+    
 
-<header>
-    <h2>Campus <span>Canteen</span></h2>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="menu.html">Menu & Cart</a>
-        <a href="about.html">About Us</a>
-    </nav>
-</header>
+    <h1 id="heading">Campus Canteen</h1>
+    <p>Welcome to our canteen!</p>
+    <p id="typing"></p>
+    <h2>Food Menu</h2>
 
-<main>
+    <div class="food" data-aos="fade-up" data-tilt>
+        <p>Veg Fried Rice - ₹80</p>
+        <button onclick="addCart('Veg Fried Rice',80)">Add</button>
+    </div>
 
-    <section class="hero">
-        <div>
-            <p class="tag">TASK 3 - JAVASCRIPT CONCEPTS</p>
-            <h1>Campus Canteen Ordering System</h1>
-            <p>Explore JavaScript concepts and use them in a simple campus food-ordering application.</p>
-            <a class="btn" href="menu.html">Explore Food Menu</a>
-        </div>
+    <div class="food" data-aos="fade-up" data-tilt>
+        <p>Chicken Biryani - ₹150</p>
+        <button onclick="addCart('Chicken Biryani',150)">Add</button>
+    </div>
 
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLjAJW-zCCtP1QMfEYZ7x84WlBiwmTRWy5Y1z63BCKqg&s=10" alt="Food">
-    </section>
+    <div class="food" data-aos="fade-up" data-tilt>
+        <p>Masala Dosa - ₹60</p>
+        <button onclick="addCart('Masala Dosa',60)">Add</button>
+    </div>
 
-    <h2 class="heading">JavaScript Concepts Demonstration</h2>
-    <p class="center">Each section explains a Task 3 concept and includes a working example.</p>
+    <div class="food" data-aos="fade-up" data-tilt>
+        <p>Sandwich - ₹50</p>
+        <button onclick="addCart('Sandwich',50)">Add</button>
+    </div>
 
-    <section class="concept-grid">
+    <div class="food" data-aos="fade-up" data-tilt>
+        <p>Fresh Juice - ₹40</p>
+        <button onclick="addCart('Fresh Juice',40)">Add</button>
+    </div>
 
-        <article class="concept-card">
-            <h3>1. Variables and Scope</h3>
-            <p>Variables store data. var is function-scoped, while let and const are block-scoped.</p>
+    <h2>Shopping Cart</h2>
+    <div id="cart"></div>
 
-            <pre><code>let foodPrice = 100;
-const gstRate = 0.05;
-var canteenName = "Campus Canteen";</code></pre>
+    <h3 id="bill">Total: ₹0</h3>
 
-            <button type="button" id="variableDemo">Run Example</button>
-            <p id="variableOutput" class="demo-output"></p>
-        </article>
-
-        <article class="concept-card">
-            <h3>2. Functions</h3>
-            <p>Functions are reusable blocks of code.</p>
-
-            <pre><code>function bill(amount) {
-    return amount + amount * 0.05;
-}</code></pre>
-
-            <button type="button" id="functionDemo">Calculate Sample Bill</button>
-            <p id="functionOutput" class="demo-output"></p>
-        </article>
-
-        <article class="concept-card">
-            <h3>3. Events</h3>
-            <p>An event is an action performed by the user, such as clicking a button.</p>
-
-            <pre><code>button.addEventListener(
-    "click", function() {
-        // action
-    }
-);</code></pre>
-
-            <button type="button" id="eventDemo">Click to Trigger Event</button>
-            <p id="eventOutput" class="demo-output"></p>
-        </article>
-
-        <article class="concept-card">
-            <h3>4. Event Triggers</h3>
-            <p>Event handlers run when an event occurs.</p>
-
-            <pre><code>function showTrigger() {
-    alert("Button clicked!");
-}</code></pre>
-
-            <button type="button" onclick="showTrigger()">Trigger Click Event</button>
-            <p class="demo-output">Try the food search on the Menu page.</p>
-        </article>
-
-        <article class="concept-card">
-            <h3>5. Popup Boxes</h3>
-            <p>JavaScript provides alert(), confirm() and prompt() popup boxes.</p>
-
-            <pre><code>alert("Welcome!");
-confirm("Continue?");
-prompt("Enter your name:");</code></pre>
-
-            <button type="button" id="popupDemo">Try Popup Boxes</button>
-            <p id="popupOutput" class="demo-output"></p>
-        </article>
-
-        <article class="concept-card">
-            <h3>6. Console and Custom Events</h3>
-            <p>console.log() displays messages in the browser developer console.</p>
-
-            <pre><code>document.dispatchEvent(
-    new CustomEvent("demoEvent")
-);</code></pre>
-
-            <button type="button" id="consoleDemo">Log to Console</button>
-            <p class="demo-output">Open Developer Tools and select Console.</p>
-        </article>
-
-    </section>
-
-    <section class="banner">
-        <div>
-            <h2>Ready to order?</h2>
-            <p>Choose your favourite food from our menu.</p>
-        </div>
-        <a class="btn light-btn" href="menu.html">Go to Menu</a>
-    </section>
-
-</main>
-
-<footer>
-    © 2026 Campus Canteen Ordering System
-</footer>
-
-<script src="script.js"></script>
+    <button onclick="placeOrder()">Place Order</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
